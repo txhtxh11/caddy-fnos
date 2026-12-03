@@ -27,7 +27,9 @@
 - 飞牛 fnOS（Debian 12）或 Debian 12
 - x86_64 / arm64
 - root 权限（脚本会自动 `sudo` 提权）
-- 默认目录：`/vol2/1000/caddy`
+- 默认目录：**脚本所在目录**（可用 `CADDY_BASE` 覆盖；下面的示例用 `/vol2/1000/caddy`）
+
+> 如果移动了 caddy 目录，Caddyfile 里的 `storage`、日志 `output file`、`import` 以及 systemd drop-in 仍是旧绝对路径，需要同步修改，或按新位置重新生成配置。脚本本身会自动使用自己所在目录。
 
 ## 安装
 

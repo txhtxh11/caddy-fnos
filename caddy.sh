@@ -2,7 +2,7 @@
 # =============================================================================
 #  Caddy 反向代理管理脚本  (fnOS / Debian)
 #
-#  默认目录: /vol2/1000/caddy
+#  默认目录: 脚本所在目录（可用 CADDY_BASE 覆盖，例如 /vol2/1000/caddy）
 #  用法:     sudo bash /vol2/1000/caddy/caddy.sh
 #
 #  设计:
@@ -14,7 +14,8 @@
 
 set -uo pipefail
 
-BASE_DIR="${CADDY_BASE:-/vol2/1000/caddy}"
+SCRIPT_DIR="$(cd -- "$(dirname -- "$0")" && pwd -P)"
+BASE_DIR="${CADDY_BASE:-$SCRIPT_DIR}"
 CONF="$BASE_DIR/Caddyfile"
 SITES_DIR="$BASE_DIR/sites"
 DISABLED_DIR="$BASE_DIR/sites-disabled"
